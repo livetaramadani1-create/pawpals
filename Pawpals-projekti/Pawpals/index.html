@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pawpals - gjej një mik të ri dhe adopto një kafshë.">
+  <title>Pawpals | Adopto dashuri</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#ballina" aria-label="Pawpals - Ballina"><span class="logo-paw" aria-hidden="true">🐾</span> Pawpals</a>
+    <nav aria-label="Navigimi kryesor">
+      <a href="#ballina">Ballina</a>
+      <a href="#kafshe">Kafshët</a>
+      <a href="#rreth-nesh">Rreth nesh</a>
+      <a href="#kontakti">Kontakti</a>
+    </nav>
+    <a class="header-button" href="#kafshe">Adopto tani</a>
+  </header>
+
+  <main>
+    <section class="hero" id="ballina">
+      <div class="hero-text">
+        <p class="eyebrow">MIRË SE ERDHE NË PAWPALS 🐾</p>
+        <h1>Le t’u japim kafshëve <span>një fillim të ri.</span></h1>
+        <p class="hero-description">Le t’u japim kafshëve një shtëpi, kujdes dhe një fillim të ri. Njihuni me miqtë tanë dhe gjeni shokun tuaj të ri.</p>
+        <a class="primary-button" href="#kafshe">Shiko kafshët <span aria-hidden="true">→</span></a>
+        <div class="hero-note"><span>🐾</span> Adopto, mos blej!</div>
+      </div>
+      <div class="hero-image-wrap">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1000&q=85" alt="Qen dhe mace së bashku">
+        <div class="image-note"><span>🐾</span><span><strong>Një mik për jetë</strong><small>Dashuria fillon këtu</small></span></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Statistikat e strehimores">
+      <div><strong id="total-count">0</strong><span>Kafshë gjithsej</span></div>
+      <div><strong id="available-count">0</strong><span>Në kërkim të shtëpisë</span></div>
+      <div><strong id="request-count">0</strong><span>Kërkesa për adoptim</span></div>
+    </section>
+
+    <section class="animals-section section" id="kafshe">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MIQTË TANË</p>
+          <h2>Njihuni me kafshët</h2>
+          <p class="section-description">Ndoshta shoku yt i ri po të pret pikërisht këtu.</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="search-input" placeholder="Kërko sipas emrit..." aria-label="Kërko sipas emrit">
+        </label>
+        <div class="filter-buttons" aria-label="Filtro sipas llojit">
+          <button class="filter-button active" data-filter="all" type="button">Të gjitha</button>
+          <button class="filter-button" data-filter="Qen" type="button">Qentë</button>
+          <button class="filter-button" data-filter="Mace" type="button">Macet</button>
+        </div>
+      </div>
+
+      <div class="animal-grid" id="animal-list" aria-live="polite"></div>
+      <p class="empty-message" id="empty-message" hidden>Nuk u gjet asnjë kafshë. Provo një kërkim tjetër.</p>
+    </section>
+
+    <section class="add-section section" id="shto-kafshe">
+      <div class="small-panel">
+        <div>
+          <p class="eyebrow">PËR STREHIMOREN</p>
+          <h2>Shto një kafshë të re</h2>
+          <p class="section-description">Plotëso emrin, llojin dhe moshën. Fotografia nuk është e nevojshme.</p>
+        </div>
+        <form id="animal-form" class="simple-form">
+          <label>Emri i kafshës
+            <input type="text" id="animal-name" maxlength="30" required placeholder="p.sh. Bubi">
+          </label>
+          <div class="form-row">
+            <label>Lloji
+              <select id="animal-type" required>
+                <option value="Qen">Qen</option>
+                <option value="Mace">Mace</option>
+              </select>
+            </label>
+            <label>Mosha (vite)
+              <input type="number" id="animal-age" min="0" max="30" required value="1">
+            </label>
+          </div>
+          <button class="primary-button" type="submit">Shto kafshën +</button>
+          <p class="form-message" id="animal-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="about-section section" id="rreth-nesh">
+      <div class="about-icon-wrap">
+        <img class="about-icon" src="images/heart-paw.png" alt="Zemër me shputën e një kafshe">
+      </div>
+      <div class="about-copy">
+        <p class="eyebrow">DASHURI PËR ÇDO PUTËR</p>
+        <h2>Le t’u japim kafshëve një shtëpi, kujdes dhe një fillim të ri.</h2>
+      </div>
+    </section>
+  </main>
+
+  <footer id="kontakti">
+    <a class="logo footer-logo" href="#ballina">🐾 Pawpals</a>
+    <p>Adopto dashuri. Ndrysho një jetë.</p>
+    <small>© 2026 Pawpals · Projekt shkollor</small>
+  </footer>
+
+  <dialog id="adoption-dialog" class="adoption-dialog">
+    <button class="close-dialog" id="close-dialog" type="button" aria-label="Mbyll">×</button>
+    <p class="eyebrow">HAPI I PARË DREJT MIQËSISË</p>
+    <h2>Kërko adoptimin</h2>
+    <p id="selected-animal" class="selected-animal"></p>
+    <form id="adoption-form" class="simple-form">
+      <input type="hidden" id="adoption-animal-id">
+      <label>Emri dhe mbiemri
+        <input type="text" id="adopter-name" maxlength="70" required placeholder="Emri juaj">
+      </label>
+      <label>Email
+        <input type="email" id="adopter-email" required placeholder="email@example.com">
+      </label>
+      <label>Numri i telefonit
+        <input type="tel" id="adopter-phone" maxlength="20" required placeholder="Numri juaj">
+      </label>
+      <button class="primary-button" type="submit">Dërgo kërkesën</button>
+      <p class="form-message" id="adoption-message" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>
