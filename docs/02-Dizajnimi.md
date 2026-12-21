@@ -40,31 +40,8 @@
 5. **Si vizitor**, dua të plotësoj kërkesën për adoptim, që strehimorja të ketë të dhënat e mia të kontaktit.
 
 ## 2.5 Skica e ekranit kryesor
+![Uploading image.png…]()
 
-Skicë konceptuale (wireframe), jo screenshot i aplikacionit:
-
-```text
-┌──────────────────────────────────────────────────────────────┐
-│ 🐾 Pawpals       Ballina  Kafshët  Rreth nesh  Kontakti       │
-├──────────────────────────────────────────────────────────────┤
-│ MIRË SE ERDHE NË PAWPALS            [Foto qen dhe mace]       │
-│ Le t'u japim kafshëve               [Një mik për jetë]        │
-│ një fillim të ri.                                             │
-│ [Shiko kafshët]                                               │
-├──────────────────────────────────────────────────────────────┤
-│ Kafshë gjithsej       Në kërkim të shtëpisë    Kërkesa        │
-├──────────────────────────────────────────────────────────────┤
-│ Njihuni me kafshët      [Kërko...] [Të gjitha][Qentë][Macet]  │
-│ [Kartela Max]          [Kartela Mjalt]   [Kartela Milo]       │
-│ [Kartela Mochi]                                                │
-├──────────────────────────────────────────────────────────────┤
-│ Shto një kafshë të re                                        │
-│ Emri [____]  Lloji [___]  Mosha [___]  Fotografia [Zgjidh]   │
-│ [Shto kafshën]                                                │
-├──────────────────────────────────────────────────────────────┤
-│ Le t'u japim kafshëve një shtëpi, kujdes dhe një fillim të ri │
-└──────────────────────────────────────────────────────────────┘
-```
 
 ## 2.6 Entitetet, tipet dhe rregullat
 
