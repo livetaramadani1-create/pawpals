@@ -1,1 +1,2 @@
-Për të plotësuar pamjen në README, ruaje një screenshot real të faqes kryesore si `pawpals-home.png` në këtë dosje.
+<img width="1877" height="895" alt="image" src="https://github.com/user-attachments/assets/9407e322-ec17-4364-8ebb-8de5c795e7b2" />
+
