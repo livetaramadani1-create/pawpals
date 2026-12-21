@@ -182,6 +182,10 @@ h2 { font-size: clamp(29px, 3vw, 40px); color: var(--dark); }
 .simple-form label { display: grid; gap: 6px; color: var(--dark); font-size: 12px; font-weight: 900; }
 .simple-form input, .simple-form select { width: 100%; border: 2px solid #dcebdd; border-radius: 11px; padding: 11px 12px; background: white; color: var(--dark); outline-color: var(--orange); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.simple-form input[type="file"] { padding: 9px; cursor: pointer; }
+.field-hint { color: var(--dark); font-size: 11px; font-weight: 600; opacity: .8; }
+.photo-preview { display: block; width: 100%; max-width: 220px; height: 150px; object-fit: cover; border: 3px solid var(--dark); border-radius: 14px; background: var(--cream); }
+.photo-preview[hidden] { display: none; }
 .form-message { min-height: 18px; margin: 0; color: var(--dark); font-size: 12px; font-weight: 900; }
 
 .about-section {

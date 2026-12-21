@@ -71,7 +71,7 @@
         <div>
           <p class="eyebrow">PËR STREHIMOREN</p>
           <h2>Shto një kafshë të re</h2>
-          <p class="section-description">Plotëso emrin, llojin dhe moshën. Fotografia nuk është e nevojshme.</p>
+          <p class="section-description">Plotëso të dhënat dhe, nëse dëshiron, shto edhe një fotografi të kafshës.</p>
         </div>
         <form id="animal-form" class="simple-form">
           <label>Emri i kafshës
@@ -88,6 +88,11 @@
               <input type="number" id="animal-age" min="0" max="30" required value="1">
             </label>
           </div>
+          <label>Fotografia (opsionale)
+            <input type="file" id="animal-photo" accept="image/*">
+            <span class="field-hint">Zgjidh një fotografi nga kompjuteri. Madhësia maksimale: 1 MB.</span>
+          </label>
+          <img id="photo-preview" class="photo-preview" alt="Parapamje e fotografisë së zgjedhur" hidden>
           <button class="primary-button" type="submit">Shto kafshën +</button>
           <p class="form-message" id="animal-message" role="status"></p>
         </form>

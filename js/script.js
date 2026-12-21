@@ -154,13 +154,45 @@ document.querySelectorAll(".filter-button").forEach(function(button) {
   });
 });
 
-// Shto kafshe te re nga formulari.
-document.getElementById("animal-form").addEventListener("submit", function(event) {
+// Parapamja e fotografise qe zgjedh perdoruesi.
+const animalPhotoInput = document.getElementById("animal-photo");
+const photoPreview = document.getElementById("photo-preview");
+
+animalPhotoInput.addEventListener("change", function() {
+  const file = this.files[0];
+  photoPreview.hidden = true;
+  photoPreview.removeAttribute("src");
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    document.getElementById("animal-message").textContent = "Ju lutem zgjidhni një fotografi.";
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 1024 * 1024) {
+    document.getElementById("animal-message").textContent = "Fotografia duhet të jetë më e vogël se 1 MB.";
+    this.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function() {
+    photoPreview.src = reader.result;
+    photoPreview.hidden = false;
+  };
+  reader.readAsDataURL(file);
+});
+
+// Shto kafshe te re nga formulari. Fotografia eshte opsionale.
+document.getElementById("animal-form").addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const name = document.getElementById("animal-name").value.trim();
   const type = document.getElementById("animal-type").value;
   const age = Number(document.getElementById("animal-age").value);
+  const file = animalPhotoInput.files[0];
   const message = document.getElementById("animal-message");
 
   if (name === "" || age < 0 || age > 30 || !Number.isInteger(age)) {
@@ -168,20 +200,49 @@ document.getElementById("animal-form").addEventListener("submit", function(event
     return;
   }
 
-  const newAnimal = {
-    id: Date.now(),
-    name: name,
-    type: type,
-    age: age,
-    image: ""
+  if (file && (!file.type.startsWith("image/") || file.size > 1024 * 1024)) {
+    message.textContent = "Zgjidh një fotografi më të vogël se 1 MB.";
+    return;
+  }
+
+  // FileReader e kthen fotografinë në tekst që mund të ruhet në localStorage.
+  const saveAnimal = function(imageData) {
+    const newAnimal = {
+      id: Date.now(),
+      name: name,
+      type: type,
+      age: age,
+      image: imageData || ""
+    };
+
+    animals.push(newAnimal);
+    try {
+      saveData();
+      showAnimals();
+      document.getElementById("animal-form").reset();
+      document.getElementById("animal-age").value = 1;
+      photoPreview.hidden = true;
+      photoPreview.removeAttribute("src");
+      message.textContent = "Kafsha u shtua me sukses!";
+    } catch (error) {
+      animals.pop();
+      message.textContent = "Nuk u ruajt fotografia. Provo një fotografi më të vogël.";
+    }
   };
 
-  animals.push(newAnimal);
-  saveData();
-  showAnimals();
-  this.reset();
-  document.getElementById("animal-age").value = 1;
-  message.textContent = "Kafsha u shtua me sukses!";
+  if (!file) {
+    saveAnimal("");
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function() {
+    saveAnimal(reader.result);
+  };
+  reader.onerror = function() {
+    message.textContent = "Fotografia nuk mund të lexohet. Provo përsëri.";
+  };
+  reader.readAsDataURL(file);
 });
 
 // Fshij nje kafshe nga lista.
