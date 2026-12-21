@@ -44,9 +44,6 @@ Skica paraqet strukturën kryesore të aplikacionit
 Pawpals, duke përfshirë menynë, ballinën, listën
 e kafshëve dhe formularin për shtimin e kafshëve.
 
-![Skica e Pawpals](screenshots/Pawpals-skica-sipas-shembullit.png)
-
-[Shkarko skicën për editim në Draw.io](screenshots/Pawpals-skica-sipas-shembullit.drawio)
 
 ## 2.6 Entitetet, tipet dhe rregullat
 
