@@ -1,0 +1,19 @@
+flowchart TD
+    A([FILLIM]) --> B[Lexo kafshët nga localStorage]
+    B --> C{A ekziston lista?}
+    C -- Jo --> D[Përdor kafshët fillestare]
+    C -- Po --> E[Përdor listën e ruajtur]
+    D --> F[Lexo tekstin e kërkimit dhe filtrin]
+    E --> F
+    F --> G[Vendos numri_shfaqur = 0]
+    G --> H{Ka ende kafshë në listë?}
+    H -- Po --> I[Lexo kafshën tjetër]
+    I --> J{Përputhet emri DHE lloji?}
+    J -- Po --> K[Shfaq kartelën dhe rrit numëruesin]
+    J -- Jo --> H
+    K --> H
+    H -- Jo --> L{numri_shfaqur = 0?}
+    L -- Po --> M[Shfaq mesazhin pa rezultate]
+    L -- Jo --> N[Mbaj kartelat e përputhura]
+    M --> O([FUND])
+    N --> O
