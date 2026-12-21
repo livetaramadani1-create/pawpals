@@ -81,8 +81,9 @@ Formulari i demonstrimit kërkon emrin, email-in dhe telefonin e personit që k�
 
 - Kodi i projektit: MIT License (shih `LICENSE`).
 - Fontet Fredoka dhe Nunito: ngarkohen nga Google Fonts; familjet përkatëse publikohen nën SIL Open Font License. Kontrollo faqen e familjes së fontit për hollësitë e licencës.
-- Fotografitë e kafshëve dhe fotografia hero: merren nga `images.unsplash.com` (Unsplash). Shih URL-të në `js/script.js` dhe `index.html`; autori individual nuk është regjistruar në kodin aktual, prandaj duhet plotësuar krediti i fotografit nëse kërkohet nga mësuesja.
-- `images/heart-paw.png`: grafikë lokale e projektit. Burimi/autorësia duhet shënuar nga autori i projektit nëse nuk është krijuar vetë.
+- Fotografitë e kafshëve dhe fotografia hero: merren nga `images.unsplash.com` (Unsplash). Shih URL-të në `js/script.js` dhe `index.html`; 
+- `images/heart-paw.png`: Është përdorur imazhi referues i dhënë
+   për dizajnin e projektit.
 - Emoji 🐾, 🐶 dhe 🐱: simbole Unicode të paraqitura nga pajisja/shfletuesi.
 
 Licenca MIT e kodit nuk zëvendëson licencat e fotografive, fonteve ose materialeve të palëve të treta.
