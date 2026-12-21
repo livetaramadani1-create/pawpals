@@ -7,7 +7,7 @@ Pawpals është një aplikacion web shkollor për strehimoren e kafshëve. Qëll
 - Kërkimi sipas emrit.
 - Filtrimi sipas qenve dhe maceve.
 - Shtimi dhe fshirja e kafshëve.
-- Ngarkimi opsional i fotografisë kur shtohet një kafshë (deri në 1 MB).
+- Ngarkimi opsional i fotografisë nga telefoni (galeria ose kamera) dhe kompjuteri (deri në 8 MB). Fotografitë zvogëlohen automatikisht para ruajtjes.
 - Formulari për kërkesë adoptimi.
 - Statistikat e kafshëve dhe kërkesave.
 - Ruajtja e të dhënave në localStorage, përfshirë fotografitë e zgjedhura.

@@ -182,7 +182,24 @@ h2 { font-size: clamp(29px, 3vw, 40px); color: var(--dark); }
 .simple-form label { display: grid; gap: 6px; color: var(--dark); font-size: 12px; font-weight: 900; }
 .simple-form input, .simple-form select { width: 100%; border: 2px solid #dcebdd; border-radius: 11px; padding: 11px 12px; background: white; color: var(--dark); outline-color: var(--orange); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.simple-form input[type="file"] { padding: 9px; cursor: pointer; }
+.simple-form input[type="file"] {
+  padding: 12px;
+  min-height: 52px;
+  border: 2px dashed var(--dark);
+  background: var(--paper);
+  cursor: pointer;
+}
+.simple-form input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--dark);
+  color: white;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
 .field-hint { color: var(--dark); font-size: 11px; font-weight: 600; opacity: .8; }
 .photo-preview { display: block; width: 100%; max-width: 220px; height: 150px; object-fit: cover; border: 3px solid var(--dark); border-radius: 14px; background: var(--cream); }
 .photo-preview[hidden] { display: none; }
@@ -240,6 +257,7 @@ footer small { color: #9bb7a5; font-size: 11px; }
   .animal-info { padding: 11px; }
   .animal-info h3 { font-size: 18px; }
   .add-section { padding: 25px 18px; }
+  .simple-form input[type="file"] { min-height: 58px; font-size: 14px; }
   .small-panel { grid-template-columns: 1fr; gap: 20px; }
   .about-section { align-items: center; gap: 17px; padding: 20px; }
   .about-icon-wrap { width: 82px; height: 82px; flex-basis: 82px; border-radius: 18px; }
