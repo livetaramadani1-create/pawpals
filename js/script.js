@@ -154,129 +154,82 @@ document.querySelectorAll(".filter-button").forEach(function(button) {
   });
 });
 
-// Fotografia mund te zgjidhet nga telefoni (galeria/kamera) ose kompjuteri.
+// Lexo dhe zvogelo fotografinë e zgjedhur nga telefoni ose kompjuteri.
 const animalPhotoInput = document.getElementById("animal-photo");
-const photoPreview = document.getElementById("photo-preview");
-const animalMessage = document.getElementById("animal-message");
-const maxPhotoSize = 8 * 1024 * 1024; // 8 MB
-let selectedPhotoData = "";
-let photoProcessing = false;
 
-// Zvogelo fotografinë qe te ruhet me lehte ne localStorage.
-function compressImage(file) {
+function preparePhoto(file) {
   return new Promise(function(resolve, reject) {
-    const imageUrl = URL.createObjectURL(file);
+    const photoUrl = URL.createObjectURL(file);
     const image = new Image();
 
     image.onload = function() {
-      try {
-        const maxDimension = 1000;
-        const scale = Math.min(1, maxDimension / Math.max(image.width, image.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(image.width * scale));
-        canvas.height = Math.max(1, Math.round(image.height * scale));
-
-        const context = canvas.getContext("2d");
-        context.fillStyle = "#ffffff";
-        context.fillRect(0, 0, canvas.width, canvas.height);
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
-
-        const compressedImage = canvas.toDataURL("image/jpeg", 0.78);
-        URL.revokeObjectURL(imageUrl);
-        resolve(compressedImage);
-      } catch (error) {
-        URL.revokeObjectURL(imageUrl);
-        reject(error);
-      }
+      const maxSize = 900;
+      const scale = Math.min(1, maxSize / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(image.width * scale);
+      canvas.height = Math.round(image.height * scale);
+      const context = canvas.getContext("2d");
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(photoUrl);
+      resolve(canvas.toDataURL("image/jpeg", 0.75));
     };
 
     image.onerror = function() {
-      URL.revokeObjectURL(imageUrl);
+      URL.revokeObjectURL(photoUrl);
       reject(new Error("Fotografia nuk mund të lexohet."));
     };
 
-    image.src = imageUrl;
+    image.src = photoUrl;
   });
 }
 
-// Shfaq parapamjen sapo perdoruesi zgjedh nje fotografi.
-animalPhotoInput.addEventListener("change", async function() {
-  const file = this.files[0];
-  selectedPhotoData = "";
-  photoPreview.hidden = true;
-  photoPreview.removeAttribute("src");
-  animalMessage.textContent = "";
-
-  if (!file) return;
-
-  if (!file.type.startsWith("image/")) {
-    animalMessage.textContent = "Ju lutem zgjidhni një fotografi.";
-    this.value = "";
-    return;
-  }
-
-  if (file.size > maxPhotoSize) {
-    animalMessage.textContent = "Fotografia duhet të jetë më e vogël se 8 MB.";
-    this.value = "";
-    return;
-  }
-
-  photoProcessing = true;
-  animalMessage.textContent = "Fotografia po përgatitet...";
-
-  try {
-    selectedPhotoData = await compressImage(file);
-    photoPreview.src = selectedPhotoData;
-    photoPreview.hidden = false;
-    animalMessage.textContent = "Fotografia u zgjodh me sukses.";
-  } catch (error) {
-    animalMessage.textContent = "Fotografia nuk mund të lexohet. Provo një tjetër.";
-    this.value = "";
-  } finally {
-    photoProcessing = false;
-  }
-});
-
-// Shto kafshe te re nga formulari. Fotografia eshte opsionale.
-document.getElementById("animal-form").addEventListener("submit", function(event) {
+// Shto kafshë të re. Fotografia është e detyrueshme.
+document.getElementById("animal-form").addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const name = document.getElementById("animal-name").value.trim();
   const type = document.getElementById("animal-type").value;
   const age = Number(document.getElementById("animal-age").value);
   const message = document.getElementById("animal-message");
+  const photoFile = animalPhotoInput.files[0];
 
   if (name === "" || age < 0 || age > 30 || !Number.isInteger(age)) {
     message.textContent = "Kontrollo emrin dhe moshën e kafshës.";
     return;
   }
 
-  if (photoProcessing) {
-    message.textContent = "Prit derisa fotografia të përgatitet.";
+  if (!photoFile) {
+    message.textContent = "Duhet të zgjedhësh një fotografi për kafshën.";
+    animalPhotoInput.focus();
     return;
   }
 
-  const newAnimal = {
-    id: Date.now(),
-    name: name,
-    type: type,
-    age: age,
-    image: selectedPhotoData || ""
-  };
+  if (!photoFile.type.startsWith("image/")) {
+    message.textContent = "Zgjidh një skedar fotografie.";
+    return;
+  }
 
-  animals.push(newAnimal);
+  let animalAdded = false;
   try {
+    const photo = await preparePhoto(photoFile);
+    const newAnimal = {
+      id: Date.now(),
+      name: name,
+      type: type,
+      age: age,
+      image: photo
+    };
+
+    animals.push(newAnimal);
+    animalAdded = true;
     saveData();
     showAnimals();
-    document.getElementById("animal-form").reset();
+    this.reset();
     document.getElementById("animal-age").value = 1;
-    selectedPhotoData = "";
-    photoPreview.hidden = true;
-    photoPreview.removeAttribute("src");
     message.textContent = "Kafsha u shtua me sukses!";
   } catch (error) {
-    animals.pop();
-    message.textContent = "Nuk u ruajt fotografia. Provo një fotografi tjetër ose më të vogël.";
+    if (animalAdded) animals.pop();
+    message.textContent = "Fotografia nuk u ruajt. Provo një fotografi tjetër.";
   }
 });
 

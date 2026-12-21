@@ -7,7 +7,7 @@ Pawpals është një aplikacion web shkollor për strehimoren e kafshëve. Qëll
 - Kërkimi sipas emrit.
 - Filtrimi sipas qenve dhe maceve.
 - Shtimi dhe fshirja e kafshëve.
-- Ngarkimi opsional i fotografisë nga telefoni (galeria ose kamera) dhe kompjuteri (deri në 8 MB). Fotografitë zvogëlohen automatikisht para ruajtjes.
+- Shtimi i një fotografie të detyrueshme kur regjistrohet një kafshë e re (nga telefoni ose kompjuteri).
 - Formulari për kërkesë adoptimi.
 - Statistikat e kafshëve dhe kërkesave.
 - Ruajtja e të dhënave në localStorage, përfshirë fotografitë e zgjedhura.
@@ -19,7 +19,7 @@ HTML, CSS dhe JavaScript.
 1. Shkarko ose klono repository-n.
 2. Hape dosjen në Visual Studio Code.
 3. Hape `index.html` në shfletues ose përdor Live Server.
-4. Të dhënat ruhen në shfletuesin ku përdoret aplikacioni. Fotografitë e reja ruhen si të dhëna në localStorage; ato nuk ngarkohen në një server dhe nuk bëhen automatikisht të dukshme për vizitorët e tjerë.
+4. Të dhënat ruhen në shfletuesin ku përdoret aplikacioni. Fotografitë e shtuara ruhen në localStorage dhe nuk shfaqen automatikisht për vizitorët e tjerë.
 
 ## Shënim për databazën
 Ky version shkollor përdor localStorage. Skedarët SQL dhe modeli i databazës dokumentohen veçmas në modulin e dizajnimit; aplikacioni aktual nuk lidhet me një backend ose databazë SQL.
