@@ -1,4 +1,4 @@
-// Pawpals - funksionet kryesore te aplikacionit
+
 
 const defaultAnimals = [
   {
@@ -32,7 +32,7 @@ const defaultAnimals = [
 ];
 
 let animals = JSON.parse(localStorage.getItem("pawpals-animals")) || defaultAnimals;
-// Perditeso emrat e kafsheve shembull edhe nese jane ruajtur ne shfletues me emrat e vjeter.
+
 const updatedNames = {
   Bubi: "Max", Arti: "Max",
   Mimi: "Mjalt", Pufi: "Mjalt",
@@ -58,13 +58,13 @@ const searchInput = document.getElementById("search-input");
 const emptyMessage = document.getElementById("empty-message");
 const adoptionDialog = document.getElementById("adoption-dialog");
 
-// Ruaj te dhenat ne localStorage.
+
 function saveData() {
   localStorage.setItem("pawpals-animals", JSON.stringify(animals));
   localStorage.setItem("pawpals-requests", JSON.stringify(requests));
 }
 
-// Krijo nje element HTML dhe vendos tekstin ne menyre te sigurt.
+
 function createTextElement(tag, className, text) {
   const element = document.createElement(tag);
   element.className = className;
@@ -72,7 +72,7 @@ function createTextElement(tag, className, text) {
   return element;
 }
 
-// Shfaq kafshet sipas kerkimit dhe filtrit.
+
 function showAnimals() {
   animalList.replaceChildren();
 
@@ -132,17 +132,17 @@ function showAnimals() {
   updateStatistics();
 }
 
-// Perditeso statistikat ne faqe.
+
 function updateStatistics() {
   document.getElementById("total-count").textContent = animals.length;
   document.getElementById("available-count").textContent = animals.length;
   document.getElementById("request-count").textContent = requests.length;
 }
 
-// Kerko kafshe sipas emrit.
+
 searchInput.addEventListener("input", showAnimals);
 
-// Aktivizo filtrat per qen dhe mace.
+
 document.querySelectorAll(".filter-button").forEach(function(button) {
   button.addEventListener("click", function() {
     currentFilter = button.dataset.filter;
@@ -154,7 +154,7 @@ document.querySelectorAll(".filter-button").forEach(function(button) {
   });
 });
 
-// Lexo dhe zvogelo fotografinë e zgjedhur nga telefoni ose kompjuteri.
+
 const animalPhotoInput = document.getElementById("animal-photo");
 
 function preparePhoto(file) {
@@ -183,7 +183,7 @@ function preparePhoto(file) {
   });
 }
 
-// Shto kafshë të re. Fotografia është e detyrueshme.
+
 document.getElementById("animal-form").addEventListener("submit", async function(event) {
   event.preventDefault();
 
@@ -233,7 +233,7 @@ document.getElementById("animal-form").addEventListener("submit", async function
   }
 });
 
-// Fshij nje kafshe nga lista.
+
 function deleteAnimal(id) {
   const confirmed = confirm("A dëshiron ta fshish këtë kafshë nga lista?");
   if (!confirmed) return;
@@ -246,7 +246,7 @@ function deleteAnimal(id) {
   showAnimals();
 }
 
-// Hap formularin e adoptimit.
+
 function openAdoptionForm(animal) {
   document.getElementById("adoption-animal-id").value = animal.id;
   document.getElementById("selected-animal").textContent = "Kërkesa për: " + animal.name;
@@ -258,7 +258,7 @@ document.getElementById("close-dialog").addEventListener("click", function() {
   adoptionDialog.close();
 });
 
-// Ruaj kerkesen per adoptim.
+
 document.getElementById("adoption-form").addEventListener("submit", function(event) {
   event.preventDefault();
 
@@ -291,5 +291,5 @@ document.getElementById("adoption-form").addEventListener("submit", function(eve
   }, 1400);
 });
 
-// Shfaq kafshet kur hapet aplikacioni.
+
 showAnimals();
