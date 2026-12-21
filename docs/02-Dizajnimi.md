@@ -40,8 +40,13 @@
 5. **Si vizitor**, dua të plotësoj kërkesën për adoptim, që strehimorja të ketë të dhënat e mia të kontaktit.
 
 ## 2.5 Skica e ekranit kryesor
-![Uploading image.png…]()
+Skica paraqet strukturën kryesore të aplikacionit
+Pawpals, duke përfshirë menynë, ballinën, listën
+e kafshëve dhe formularin për shtimin e kafshëve.
 
+![Skica e Pawpals](screenshots/Pawpals-skica-sipas-shembullit.png)
+
+[Shkarko skicën për editim në Draw.io](screenshots/Pawpals-skica-sipas-shembullit.drawio)
 
 ## 2.6 Entitetet, tipet dhe rregullat
 
