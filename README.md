@@ -93,7 +93,7 @@ Inteligjenca artificiale është përdorur si ndihmë për ide, organizimin e st
 
 ## Autori
 
-**Emri dhe mbiemri:** [Shkruaj emrin dhe mbiemrin tënd]
+Liveta Ramadani
 
 ## Dokumentacioni i moduleve
 
