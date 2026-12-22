@@ -88,15 +88,15 @@ Shkalla: 1 = shumë e ulët, 5 = shumë e lartë. Prioriteti: 12–25 i lartë; 
 
 | ID | Funksioni | Hapat / të dhënat | Rezultati i pritur | Rezultati aktual | Statusi |
 |---|---|---|---|---|---|
-| TC-01 | Ngarkimi | Hape faqen me të dhëna fillestare. | Shfaqet faqja dhe kartelat pa gabim. | Për t'u plotësuar | Në pritje |
-| TC-02 | Kërkimi | Shkruaj `mAx`. | Shfaqet Max (kërkimi nuk dallon shkronjat e mëdha/vogla). | Për t'u plotësuar | Në pritje |
-| TC-03 | Filtrimi | Kliko Qentë. | Shfaqen vetëm Max dhe Milo (nëse të dhënat fillestare nuk janë ndryshuar). | Për t'u plotësuar | Në pritje |
-| TC-04 | Pa rezultate | Kërko `xyz123`. | Shfaqet mesazhi "Nuk u gjet asnjë kafshë". | Për t'u plotësuar | Në pritje |
-| TC-05 | Shtim i vlefshëm | Emri Loki, lloji Qen, mosha 2, foto JPEG. | Kafsha shtohet dhe shfaqet me foto. | Për t'u plotësuar | Në pritje |
-| TC-06 | Foto e munguar | Plotëso fushat, por mos zgjidh foto. | Kafsha nuk shtohet; shfaqet mesazhi se fotoja është e detyrueshme. | Për t'u plotësuar | Në pritje |
-| TC-07 | Mosha jashtë kufijve | Provo moshën 31 ose -1. | Vlera refuzohet nga validimi i formularit/kodit. | Për t'u plotësuar | Në pritje |
-| TC-08 | Skedar jo-imazh | Përpiqu të dërgosh skedar që nuk është imazh, nëse shfletuesi lejon zgjedhjen. | Shfaqet mesazh për skedar fotografie; kafsha nuk shtohet. | Për t'u plotësuar | Në pritje |
-| TC-09 | Fshirje – anulim | Kliko Fshij dhe pastaj Cancel. | Kafsha mbetet në listë. | Për t'u plotësuar | Në pritje |
+| TC-01 | Ngarkimi | Hape faqen me të dhëna fillestare. | Shfaqet faqja dhe kartelat pa gabim. | Funksion sipas rezultatit te pritur | Kaluar (Passed) |
+| TC-02 | Kërkimi | Shkruaj `mAx`. | Shfaqet Max (kërkimi nuk dallon shkronjat e mëdha/vogla). | Funksion sipas rezultatit te pritur | Kaluar (Passed) |
+| TC-03 | Filtrimi | Kliko Qentë. | Shfaqen vetëm Max dhe Milo (nëse të dhënat fillestare nuk janë ndryshuar). | Funksion sipas rezultatit te pritur | Kaluar (Passed)|
+| TC-04 | Pa rezultate | Kërko `xyz123`. | Shfaqet mesazhi "Nuk u gjet asnjë kafshë". | Funksion sipas rezultatit te pritur | Kaluar (Passed) |
+| TC-05 | Shtim i vlefshëm | Emri Loki, lloji Qen, mosha 2, foto JPEG. | Kafsha shtohet dhe shfaqet me foto. | Funksion sipas rezultatit te pritur | Kaluar (Passed)|
+| TC-06 | Foto e munguar | Plotëso fushat, por mos zgjidh foto. | Kafsha nuk shtohet; shfaqet mesazhi se fotoja është e detyrueshme. | Funksion sipas rezultatit te pritur | Kaluar (Passed) |
+| TC-07 | Mosha jashtë kufijve | Provo moshën 31 ose -1. | Vlera refuzohet nga validimi i formularit/kodit. | Funksion sipas rezultatit te pritur | Kaluar (Passed)|
+| TC-08 | Skedar jo-imazh | Përpiqu të dërgosh skedar që nuk është imazh, nëse shfletuesi lejon zgjedhjen. | Shfaqet mesazh për skedar fotografie; kafsha nuk shtohet. | Funksion sipas rezultatit te pritur | Kaluar (Passed) |
+| TC-09 | Fshirje – anulim | Kliko Fshij dhe pastaj Cancel. | Kafsha mbetet në listë. |  Funksion sipas rezultatit te pritur |  Kaluar (Passed)
 | TC-10 | Fshirje – konfirmim | Kliko Fshij dhe pastaj OK. | Kafsha largohet nga lista dhe localStorage përditësohet. | Për t'u plotësuar | Në pritje |
 | TC-11 | Adoptim i vlefshëm | Plotëso emër, `test@example.com` dhe telefon testues. | Kërkesa regjistrohet dhe numri i kërkesave rritet. | Për t'u plotësuar | Në pritje |
 | TC-12 | Email i pavlefshëm | Shkruaj `test@` dhe provo dërgimin. | Validimi i shfletuesit nuk lejon dërgimin. | Për t'u plotësuar | Në pritje |
