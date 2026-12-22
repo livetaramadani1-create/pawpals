@@ -54,14 +54,14 @@ Plotëso statusin pas kontrollit real.
 
 | Kontrolli | Rezultati i pritur | Statusi pas testimit |
 |---|---|---|
-| Faqja hapet me HTTPS | Shfaqet faqja kryesore pa gabim. | Për t'u plotësuar |
-| Fotografia kryesore dhe logoja | Shfaqen pa lidhje të prishura. | Për t'u plotësuar |
-| Kartelat fillestare | Shfaqen Max, Mjalt, Milo dhe Mochi nëse localStorage është i pastër. | Për t'u plotësuar |
-| Kërkimi | Kërkimi me emër filtron kartelat. | Për t'u plotësuar |
-| Filtrat | Qentë dhe Macet shfaqin llojin përkatës. | Për t'u plotësuar |
-| Shtimi i kafshës | Kafsha me foto shtohet dhe shfaqet. | Për t'u plotësuar |
-| Formulari i adoptimit | Dialogu hapet dhe pranon të dhëna testuese të vlefshme. | Për t'u plotësuar |
-| Pamja në telefon | Faqja është e lexueshme dhe kontrollet përdoren lehtë. | Për t'u plotësuar |
+| Faqja hapet me HTTPS | Shfaqet faqja kryesore pa gabim. | Kaluese |
+| Fotografia kryesore dhe logoja | Shfaqen pa lidhje të prishura. | Kaluese |
+| Kartelat fillestare | Shfaqen Max, Mjalt, Milo dhe Mochi nëse localStorage është i pastër. | Kaluese |
+| Kërkimi | Kërkimi me emër filtron kartelat. | Kaluese |
+| Filtrat | Qentë dhe Macet shfaqin llojin përkatës. | Kaluese |
+| Shtimi i kafshës | Kafsha me foto shtohet dhe shfaqet. | Kaluese |
+| Formulari i adoptimit | Dialogu hapet dhe pranon të dhëna testuese të vlefshme. | Kaluese |
+| Pamja në telefon | Faqja është e lexueshme dhe kontrollet përdoren lehtë. | Kaluese |
 
 ## 5.7 Publikimi dhe mirëmbajtja
 
