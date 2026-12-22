@@ -7,10 +7,6 @@
 - **Faqja e publikuar (GitHub Pages):** https://livetaramadani1-create.github.io/pawpals/
 - **Repository:** https://github.com/livetaramadani1-create/pawpals
 
-## Pamje e aplikacionit
-
-Për dorëzim, shto një screenshot të vërtetë të faqes në `docs/screenshots/pawpals-home.png`. Në Windows mund të përdorësh `Windows + Shift + S`, pastaj ruaje figurën me atë emër.
-
 ## Funksionet kryesore
 
 - Shfaqja e kafshëve në kartela.
