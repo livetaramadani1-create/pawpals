@@ -96,11 +96,12 @@ Shkalla: 1 = shumë e ulët, 5 = shumë e lartë. Prioriteti: 12–25 i lartë; 
 | TC-06 | Foto e munguar | Plotëso fushat, por mos zgjidh foto. | Kafsha nuk shtohet; shfaqet mesazhi se fotoja është e detyrueshme. | Funksion sipas rezultatit te pritur | Kaluar (Passed) |
 | TC-07 | Mosha jashtë kufijve | Provo moshën 31 ose -1. | Vlera refuzohet nga validimi i formularit/kodit. | Funksion sipas rezultatit te pritur | Kaluar (Passed)|
 | TC-08 | Skedar jo-imazh | Përpiqu të dërgosh skedar që nuk është imazh, nëse shfletuesi lejon zgjedhjen. | Shfaqet mesazh për skedar fotografie; kafsha nuk shtohet. | Funksion sipas rezultatit te pritur | Kaluar (Passed) |
-| TC-09 | Fshirje – anulim | Kliko Fshij dhe pastaj Cancel. | Kafsha mbetet në listë. |  Funksion sipas rezultatit te pritur |  Kaluar (Passed)
-| TC-10 | Fshirje – konfirmim | Kliko Fshij dhe pastaj OK. | Kafsha largohet nga lista dhe localStorage përditësohet. | Për t'u plotësuar | Në pritje |
-| TC-11 | Adoptim i vlefshëm | Plotëso emër, `test@example.com` dhe telefon testues. | Kërkesa regjistrohet dhe numri i kërkesave rritet. | Për t'u plotësuar | Në pritje |
-| TC-12 | Email i pavlefshëm | Shkruaj `test@` dhe provo dërgimin. | Validimi i shfletuesit nuk lejon dërgimin. | Për t'u plotësuar | Në pritje |
-| TC-13 | Responsive | Hape faqen në ekran të ngushtë/telefon. | Përmbajtja përshtatet pa dalje horizontale të panevojshme; formulari lexohet. | Për t'u plotësuar | Në pritje |
+| TC-09 | Fshirje – anulim | Kliko Fshij dhe pastaj Cancel. | Kafsha mbetet në listë. |  Funksion sipas rezultatit te pritur | Kaluar (Passed)
+| TC-10 | Fshirje – konfirmim | Kliko Fshij dhe pastaj OK. | Kafsha largohet nga lista dhe localStorage përditësohet. | Funksion sipas rezultatit te pritur
+| Kaluar (Passed)|
+| TC-11 | Adoptim i vlefshëm | Plotëso emër, `test@example.com` dhe telefon testues. | Kërkesa regjistrohet dhe numri i kërkesave rritet. | Funksion sipas rezultatit te pritur | Kaluar (Passed)|
+| TC-12 | Email i pavlefshëm | Shkruaj `test@` dhe provo dërgimin. | Validimi i shfletuesit nuk lejon dërgimin. | Funksion sipas rezultatit te pritur | Kaluar (Passed) |
+| TC-13 | Responsive | Hape faqen në ekran të ngushtë/telefon. | Përmbajtja përshtatet pa dalje horizontale të panevojshme; formulari lexohet. | Funksion sipas rezultatit te pritur | Kaluar (Passed)|
 
 ## 4.9 Klasat e ekuivalencës dhe vlerat kufitare
 
